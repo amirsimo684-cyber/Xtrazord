@@ -8,77 +8,66 @@
 <meta name="theme-color" content="#02070d">
 <style>
 *{box-sizing:border-box;margin:0;font-family:Arial,sans-serif}
-body{background:#02070d;color:#bfefff;min-height:100vh;overflow-x:hidden;background-image:radial-gradient(circle at 50% 42%,#07304a 0,#02070d 55%)}
-body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,229,255,.025) 4px);pointer-events:none}
-header{text-align:center;padding:18px 10px 4px}
-#clock{font-size:42px;font-weight:bold;color:#fff;text-shadow:0 0 18px #00e5ff;letter-spacing:2px}
-#date{color:#58c7e8;font-size:13px;letter-spacing:2px}
-.grid{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:10px;padding:12px;align-items:center}
-.panel{border:1px solid rgba(0,229,255,.45);background:rgba(0,25,40,.55);padding:10px;clip-path:polygon(0 0,92% 0,100% 12%,100% 100%,8% 100%,0 88%);box-shadow:0 0 18px rgba(0,229,255,.15) inset}
-.panel h3{font-size:11px;letter-spacing:2px;color:#00e5ff;margin-bottom:8px}
-.bar{height:5px;background:#123;margin:5px 0 10px}.bar i{display:block;height:100%;background:#00e5ff;box-shadow:0 0 10px #00e5ff;transition:width 1s}
-.small{font-size:11px;color:#8fd8ef;line-height:1.7}
-.radar{position:relative;width:min(62vw,320px);aspect-ratio:1;margin:auto;border:2px solid rgba(0,229,255,.7);border-radius:50%;box-shadow:0 0 35px rgba(0,229,255,.35),inset 0 0 45px rgba(0,229,255,.25);overflow:hidden}
-.radar:before,.radar:after{content:"";position:absolute;inset:18%;border:1px solid rgba(0,229,255,.5);border-radius:50%}
+body{min-height:100vh;color:#c9f3ff;background:#02070d url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1400&q=80') center/cover fixed;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(0,10,20,.55),rgba(0,5,12,.88));pointer-events:none}
+main{position:relative;padding:14px 12px 110px}
+#clock{text-align:center;font-size:44px;font-weight:bold;color:#fff;text-shadow:0 0 20px #00e5ff}
+#date,#status{text-align:center;color:#7ee7ff;font-size:12px;letter-spacing:2px;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;align-items:center;margin-top:16px}
+.panel{border:1px solid rgba(0,229,255,.55);background:rgba(0,20,35,.62);backdrop-filter:blur(4px);padding:11px;clip-path:polygon(0 0,90% 0,100% 14%,100% 100%,10% 100%,0 86%);box-shadow:inset 0 0 22px rgba(0,229,255,.18)}
+.panel h3{font-size:11px;color:#00e5ff;letter-spacing:2px;margin-bottom:9px}
+.small{font-size:11px;line-height:1.8;color:#a9e6f7}
+.bar{height:5px;background:#123140;margin:4px 0 9px}.bar i{display:block;height:100%;background:#00e5ff;box-shadow:0 0 10px #00e5ff;transition:1s}
+.radar{position:relative;width:min(58vw,330px);aspect-ratio:1;margin:auto;border:2px solid rgba(0,229,255,.8);border-radius:50%;box-shadow:0 0 38px rgba(0,229,255,.4),inset 0 0 50px rgba(0,229,255,.25);overflow:hidden;background:rgba(0,25,45,.25)}
+.radar:before,.radar:after{content:"";position:absolute;border:1px solid rgba(0,229,255,.55);border-radius:50%;inset:18%}
 .radar:after{inset:36%}
-.sweep{position:absolute;inset:0;background:conic-gradient(from 0deg,rgba(0,229,255,.55),transparent 70deg);animation:spin 4s linear infinite}
+.sweep{position:absolute;inset:0;background:conic-gradient(from 0deg,rgba(0,229,255,.55),transparent 75deg);animation:spin 4s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.core{position:absolute;inset:42%;border:2px solid #aef;border-radius:50%;background:radial-gradient(circle,#dffaff,#00bcd4 45%,transparent 72%);box-shadow:0 0 30px #00e5ff;animation:pulse 1.6s infinite alternate}
-@keyframes pulse{from{transform:scale(.92)}to{transform:scale(1.08)}}
+.core{position:absolute;inset:39%;display:grid;place-items:center;border:2px solid #bffbff;border-radius:50%;font-size:42px;font-weight:bold;color:#fff;text-shadow:0 0 18px #00e5ff;background:radial-gradient(circle,rgba(180,250,255,.9),rgba(0,150,190,.45) 55%,transparent 75%);animation:pulse 1.5s infinite alternate}
+@keyframes pulse{from{transform:scale(.93)}to{transform:scale(1.07)}}
 .blip{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 14px #00e5ff}
-#status{text-align:center;color:#00e5ff;letter-spacing:3px;font-size:12px;margin:8px}
-#chat{margin:0 12px;height:150px;overflow:auto;padding:12px;line-height:1.8;font-size:15px}
+#chat{margin-top:14px;height:135px;overflow:auto;line-height:1.8;font-size:15px}
 .me{color:#fff}.ai{color:#7ee7ff}
-.controls{display:flex;gap:8px;padding:12px}
-input{flex:1;background:rgba(0,25,40,.8);border:1px solid #00e5ff;color:#fff;padding:14px;border-radius:30px;outline:none}
-button{border:1px solid #00e5ff;background:rgba(0,80,110,.65);color:#fff;border-radius:50%;width:52px;height:52px;font-size:21px;box-shadow:0 0 16px rgba(0,229,255,.4)}
-button:active{transform:scale(.94)}
-.wave{display:flex;justify-content:center;gap:4px;height:34px;align-items:center}
-.wave i{width:4px;background:#00e5ff;box-shadow:0 0 8px #00e5ff;animation:w 1s infinite alternate}
-@keyframes w{from{height:6px}to{height:30px}}
-@media(max-width:640px){.grid{grid-template-columns:1fr 1fr}.radarwrap{grid-column:1/-1;order:-1}#clock{font-size:34px}}
+.dock{position:fixed;left:10px;right:10px;bottom:10px;display:flex;gap:8px;align-items:center;border:1px solid rgba(0,229,255,.55);background:rgba(0,15,28,.82);backdrop-filter:blur(8px);padding:10px;clip-path:polygon(3% 0,97% 0,100% 35%,96% 100%,4% 100%,0 35%)}
+input{flex:1;min-width:0;background:rgba(0,35,55,.8);border:1px solid #00e5ff;color:#fff;padding:13px;border-radius:26px;outline:none}
+button{width:50px;height:50px;flex:0 0 50px;border-radius:50%;border:1px solid #00e5ff;background:rgba(0,80,110,.7);color:#fff;font-size:20px;box-shadow:0 0 16px rgba(0,229,255,.45)}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr}.radarwrap{grid-column:1/-1;order:-1}#clock{font-size:36px}}
 </style>
 </head>
 <body>
-<header><div id="clock">00:00</div><div id="date"></div><div id="status">XTRAZORD AI ONLINE</div></header>
+<main>
+<div id="clock">00:00</div><div id="date"></div><div id="status">XTRAZORD AI ONLINE</div>
 <section class="grid">
 <div class="panel"><h3>SYSTEM STATUS</h3><div class="small">CORE</div><div class="bar"><i id="b1" style="width:86%"></i></div><div class="small">VOICE</div><div class="bar"><i id="b2" style="width:72%"></i></div><div class="small">NETWORK</div><div class="bar"><i id="b3" style="width:94%"></i></div></div>
-<div class="radarwrap"><div class="radar"><div class="sweep"></div><div class="core"></div><span class="blip" style="top:24%;right:30%"></span><span class="blip" style="top:66%;right:70%"></span><span class="blip" style="top:58%;right:22%"></span></div></div>
-<div class="panel"><h3>LOCATION</h3><div class="small" id="loc">TANGIER, MA<br>SYSTEM READY<br>THREAT: NONE<br>BATTERY: <span id="bat">--</span></div></div>
+<div class="radarwrap"><div class="radar"><div class="sweep"></div><div class="core">X</div><span class="blip" style="top:24%;right:30%"></span><span class="blip" style="top:66%;right:70%"></span><span class="blip" style="top:58%;right:20%"></span></div></div>
+<div class="panel"><h3>LOCATION</h3><div class="small">TANGIER, MA<br>SYSTEM READY<br>THREAT: NONE<br>BATTERY: <span id="bat">--</span></div></div>
 </section>
-<div class="wave" id="wave"></div>
 <div id="chat" class="panel"><div class="ai">XTRAZORD: مرحبا، أنا جاهز. اضغط على الميكرو وتكلم، ولا كتب ليا لتحت.</div></div>
-<div class="controls"><input id="txt" placeholder="اكتب أمرك هنا..."><button onclick="send()">➤</button><button onclick="listen()">🎙️</button></div>
+</main>
+<div class="dock"><input id="txt" placeholder="اكتب أمرك هنا..."><button onclick="send()">➤</button><button onclick="listen()">🎙️</button></div>
 <script>
 const chat=document.getElementById('chat'),txt=document.getElementById('txt');
-for(let i=0;i<28;i++){let s=document.createElement('i');s.style.animationDelay=(i*0.06)+'s';wave.appendChild(s)}
 function tick(){let d=new Date();clock.textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});date.textContent=d.toLocaleDateString('ar-MA',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
 setInterval(tick,1000);tick();
 setInterval(()=>{b1.style.width=70+Math.random()*28+'%';b2.style.width=60+Math.random()*38+'%';b3.style.width=80+Math.random()*20+'%'},1800);
 if(navigator.getBattery)navigator.getBattery().then(b=>bat.textContent=Math.round(b.level*100)+'%');
 function add(t,c){let d=document.createElement('div');d.className=c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
 function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang='ar-MA';speechSynthesis.cancel();speechSynthesis.speak(u)}
-function reply(q){
- q=q.toLowerCase();let a='سمعتك. هاد الأمر غادي نتعلمو في النسخة الجاية، جرب تقول: الوقت، التاريخ، افتح يوتيوب، ولا شكون نتا.';
- if(q.includes('وقت')||q.includes('ساعة'))a='الوقت دابا هو '+new Date().toLocaleTimeString('ar-MA',{hour:'2-digit',minute:'2-digit'});
- else if(q.includes('تاريخ')||q.includes('يوم'))a='اليوم هو '+new Date().toLocaleDateString('ar-MA',{weekday:'long',day:'numeric',month:'long'});
- else if(q.includes('يوتيوب')){a='كنفتح ليك يوتيوب';window.open('https://youtube.com','_blank')}
- else if(q.includes('غوغل')||q.includes('google')){a='كنفتح ليك غوغل';window.open('https://google.com','_blank')}
- else if(q.includes('شكون')||q.includes('اسمك'))a='أنا XTRAZORD AI، المساعد ديالك.';
- else if(q.includes('سلام')||q.includes('مرحبا'))a='وعليكم السلام، مرحبا بيك. شنو نقدر ندير ليك؟';
- else if(q.includes('شكرا'))a='على الرحب والسعة.';
- add('XTRAZORD: '+a,'ai');speak(a);
-}
+function reply(q){q=q.toLowerCase();let a='سمعتك. جرب تقول: الوقت، التاريخ، افتح يوتيوب، ولا شكون نتا.';
+if(q.includes('وقت')||q.includes('ساعة'))a='الوقت دابا هو '+new Date().toLocaleTimeString('ar-MA',{hour:'2-digit',minute:'2-digit'});
+else if(q.includes('تاريخ')||q.includes('يوم'))a='اليوم هو '+new Date().toLocaleDateString('ar-MA',{weekday:'long',day:'numeric',month:'long'});
+else if(q.includes('يوتيوب')){a='كنفتح ليك يوتيوب';window.open('https://youtube.com','_blank')}
+else if(q.includes('غوغل')||q.includes('google')){a='كنفتح ليك غوغل';window.open('https://google.com','_blank')}
+else if(q.includes('شكون')||q.includes('اسمك'))a='أنا XTRAZORD AI، المساعد ديالك.';
+else if(q.includes('سلام')||q.includes('مرحبا'))a='وعليكم السلام، مرحبا بيك. شنو نقدر ندير ليك؟';
+else if(q.includes('شكرا'))a='على الرحب والسعة.';
+add('XTRAZORD: '+a,'ai');speak(a)}
 function send(){if(!txt.value.trim())return;add('نتا: '+txt.value,'me');reply(txt.value);txt.value=''}
 txt.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-function listen(){
- let R=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!R){add('XTRAZORD: الميكرو ما خدامش في هاد المتصفح، جرب Chrome.','ai');return}
- let r=new R();r.lang='ar-MA';status.textContent='LISTENING...';
- r.onresult=e=>{let q=e.results[0][0].transcript;add('نتا: '+q,'me');reply(q)};
- r.onend=()=>status.textContent='XTRAZORD AI ONLINE';
- r.start();
-}
+function listen(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){add('XTRAZORD: الميكرو ما خدامش في هاد المتصفح، جرب Chrome.','ai');return}
+let r=new R();r.lang='ar-MA';status.textContent='LISTENING...';
+r.onresult=e=>{let q=e.results[0][0].transcript;add('نتا: '+q,'me');reply(q)};
+r.onend=()=>status.textContent='XTRAZORD AI ONLINE';r.start()}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
