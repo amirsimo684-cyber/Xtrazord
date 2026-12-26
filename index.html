@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b18"><link rel="manifest" href="manifest.json">
+<title>XTRAZORD AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 15%,#102b50,#050b18 65%);color:#eaf7ff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{height:68px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #17456c;background:#06101ddd;position:sticky;top:0}
+.logo{font-size:20px;font-weight:900;letter-spacing:1.5px;color:#42dfff;text-shadow:0 0 14px #159fff}.online{font-size:12px;color:#6df0a4}
+main{max-width:760px;margin:auto;padding:18px 14px 95px}.hero{text-align:center;padding:18px 0 12px}
+.ring{height:148px;width:148px;margin:auto;border-radius:50%;display:grid;place-items:center;border:2px solid #28cfff;box-shadow:0 0 18px #008dff,inset 0 0 25px #007bff66;position:relative;background:radial-gradient(circle,#123b65,#06101c 70%)}
+.ring:before{content:"";position:absolute;inset:-10px;border:1px dashed #2acbff;border-radius:50%;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}.x{font-size:76px;font-weight:bold;color:#47ddff;text-shadow:0 0 22px #008cff}
+h1{font-size:27px;letter-spacing:2px;margin:18px 0 4px}.sub{font-size:12px;color:#8caecb}
+.greeting{margin:18px 0;background:#0b1d32c9;border:1px solid #174d77;border-radius:17px;padding:16px;line-height:1.8}
+.micarea{text-align:center;margin:20px 0}.mic{height:88px;width:88px;border-radius:50%;border:2px solid #3bdcff;background:#071a2c;color:#56e2ff;font-size:35px;box-shadow:0 0 24px #008dff88;cursor:pointer}.hint{color:#8fb3d0;font-size:13px;margin-top:9px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.tile{border:1px solid #15507c;background:linear-gradient(145deg,#102743,#081321);border-radius:15px;padding:17px 12px;text-align:center;min-height:100px}.ico{font-size:27px;color:#3adfff}.tile b{display:block;margin:7px 0}.tile small{color:#91aec6}
+.panel{margin-top:17px;border:1px solid #17466b;background:#081728;border-radius:16px;padding:14px}.panel h2{font-size:16px;margin:0 0 10px}.chatlog{height:135px;overflow:auto;background:#050e19;border-radius:10px;padding:8px}.bubble{padding:9px 11px;margin:7px 0;border-radius:12px;font-size:13px;line-height:1.6}.bot{background:#102d49}.user{background:#123d70}
+.row{display:flex;gap:7px;margin-top:9px}.row input{min-width:0;flex:1;background:#050e19;border:1px solid #205078;border-radius:10px;padding:12px;color:white}.btn{border:0;border-radius:10px;background:linear-gradient(120deg,#087be0,#11bddd);color:white;padding:11px 14px;font-weight:bold}
+.warning{font-size:11px;color:#8ba9c1;line-height:1.7;margin-top:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#050d19f2;border-top:1px solid #17466b;display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
+nav button{background:none;border:0;color:#9bb7d0;font-size:11px}nav span{display:block;font-size:20px;margin-bottom:3px}.active{color:#42dfff}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header><div class="logo">XTRAZORD AI</div><div class="online">● النظام التجريبي</div></header>
+<main>
+<section class="hero"><div class="ring"><div class="x">X</div></div><h1>XTRAZORD AI</h1><div class="sub">BEYOND INTELLIGENCE</div></section>
+<div class="greeting"><b>مرحباً بك 👋</b><br>أنا XTRAZORD، مساعدك الذكي. كيف يمكنني مساعدتك اليوم؟</div>
+<div class="micarea"><button class="mic" onclick="listen()" aria-label="تحدث">🎙</button><div class="hint" id="voicehint">اضغط للتحدث</div></div>
+<section class="grid">
+<div class="tile"><div class="ico">🧠</div><b>المحادثة الذكية</b><small>اسأل عن أي شيء</small></div>
+<div class="tile"><div class="ico">⚡</div><b>الأوامر الصوتية</b><small>تفاعل بصوتك</small></div>
+<div class="tile"><div class="ico">🔗</div><b>ربط الأجهزة</b><small>هاتف ↔ حاسوب</small></div>
+<div class="tile"><div class="ico">👁</div><b>الرؤية الذكية</b><small>فهم المحتوى بإذنك</small></div>
+<div class="tile"><div class="ico">📁</div><b>الملفات</b><small>إدارة منظمة وآمنة</small></div>
+<div class="tile"><div class="ico">⚙️</div><b>الإعدادات</b><small>خصص تجربتك</small></div>
+</section>
+<section class="panel"><h2>محادثة تجريبية</h2><div class="chatlog" id="log"><div class="bubble bot">أهلاً! الواجهة جاهزة للتجربة. ربط الذكاء الاصطناعي الحقيقي سيضاف في مرحلة لاحقة.</div></div><div class="row"><input id="msg" placeholder="اكتب رسالتك هنا"><button class="btn" onclick="send()">إرسال</button></div><div class="warning">هذه نسخة واجهة تجريبية فقط. لا تتحكم حالياً بالهاتف أو الحاسوب ولا ترسل رسائلك إلى خادم ذكاء اصطناعي.</div></section>
+</main>
+<nav><button class="active"><span>⌂</span>الرئيسية</button><button><span>◷</span>السجل</button><button><span>✧</span>المساعد</button><button><span>♙</span>حسابي</button></nav>
+<script>
+const log=document.getElementById('log'),msg=document.getElementById('msg');
+function add(t,c){let e=document.createElement('div');e.className='bubble '+c;e.textContent=t;log.appendChild(e);log.scrollTop=log.scrollHeight}
+function send(){let t=msg.value.trim();if(!t)return;add(t,'user');msg.value='';add('وصلت رسالتك. هذه نسخة تصميمية؛ سنربط محرك الذكاء الاصطناعي في المرحلة التالية.','bot')}
+msg.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+function listen(){let S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S){document.getElementById('voicehint').textContent='الإملاء الصوتي غير مدعوم في هذا المتصفح.';return}let r=new S();r.lang='ar-MA';document.getElementById('voicehint').textContent='كنسمع ليك...';r.onresult=e=>{msg.value=e.results[0][0].transcript;document.getElementById('voicehint').textContent='تم التقاط الكلام';send()};r.onerror=()=>document.getElementById('voicehint').textContent='تحقق من إذن الميكروفون';r.onend=()=>{};r.start()}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
