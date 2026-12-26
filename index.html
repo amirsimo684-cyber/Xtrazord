@@ -8,14 +8,17 @@
 <link rel="manifest" href="manifest.json">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:#000;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-family:sans-serif}
-#orb{width:min(82vw,420px);height:min(82vw,420px);cursor:pointer;filter:drop-shadow(0 0 35px rgba(0,180,255,.8))}
+body{background:#000;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-family:sans-serif;padding-bottom:90px}
+#orb{width:min(72vw,380px);height:min(72vw,380px);cursor:pointer;filter:drop-shadow(0 0 35px rgba(0,180,255,.8))}
 .spin{transform-origin:50% 50%;animation:rot 24s linear infinite}
 .spin2{transform-origin:50% 50%;animation:rot 14s linear infinite reverse}
 @keyframes rot{to{transform:rotate(360deg)}}
 .listening #orb{animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{filter:drop-shadow(0 0 25px rgba(0,180,255,.7))}50%{filter:drop-shadow(0 0 60px rgba(0,220,255,1))}}
-#txt{color:#7fdcff;margin-top:28px;font-size:18px;text-align:center;padding:0 20px;min-height:26px;text-shadow:0 0 12px #0099ff}
+#txt{color:#7fdcff;margin-top:20px;font-size:17px;text-align:center;padding:0 22px;min-height:26px;max-height:22vh;overflow-y:auto;text-shadow:0 0 12px #0099ff;line-height:1.6}
+#bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:12px;background:#000}
+#inp{flex:1;background:#06121d;border:1px solid #19b8ff;border-radius:24px;color:#dff6ff;padding:14px 18px;font-size:17px;outline:none}
+#send{background:#00aaff;border:none;border-radius:50%;width:52px;height:52px;font-size:22px;color:#fff;cursor:pointer;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -32,9 +35,15 @@ body{background:#000;height:100dvh;display:flex;flex-direction:column;align-item
 <g class="spin2"><circle cx="200" cy="200" r="112" fill="none" stroke="#8cecff" stroke-width="2" stroke-dasharray="4 10"/></g>
 <path d="M118 140 L282 140 L200 282 Z" fill="#02141f" stroke="#aef2ff" stroke-width="9" stroke-linejoin="round"/>
 </svg>
-<div id="txt">اضغط على الدائرة مرة واحدة</div>
+<div id="txt"></div>
+<div id="bar">
+<input id="inp" placeholder="اكتب هنا...">
+<button id="send">➤</button>
+</div>
 <script>
-const txt=document.getElementById('txt');
+const txt=document.getElementById('txt'),inp=document.getElementById('inp');
+let KEY=localStorage.getItem('xtra_key')||'';
+txt.textContent=KEY?'مرحبا، أنا XTRAZORD، اكتب أو اضغط الدائرة':'لصق مفتاح Gemini هنا لتحت واضغط إرسال مرة وحدة';
 let active=false,rec=null;
 function speak(s){txt.textContent=s;try{const u=new SpeechSynthesisUtterance(s);u.lang='ar-MA';speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 const apps={
@@ -49,27 +58,43 @@ const apps={
 'جيميل':['com.google.android.gm','https://mail.google.com'],
 'كروم':['com.android.chrome','https://google.com']
 };
-function openApp(name){
-const a=apps[name];speak('كنفتح '+name);
-location.href='intent://open#Intent;package='+a[0]+';end';
-if(a[1])setTimeout(()=>{if(!document.hidden)location.href=a[1];},1800);
+async function askAI(t){
+txt.textContent='كنفكر...';
+try{
+const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+KEY,{
+method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({contents:[{parts:[{text:'نتا XTRAZORD، مساعد ذكي كيجاوب غير بالدارجة المغربية، جواب قصير وواضح. السؤال: '+t}]}]})
+});
+const d=await r.json();
+const a=d.candidates[0].content.parts[0].text;
+speak(a);
+}catch(e){speak('وقع مشكل، تأكد من المفتاح والإنترنت');}
 }
 function handle(t){
-txt.textContent=t;
+t=t.trim();if(!t)return;
+if(!KEY){KEY=t;localStorage.setItem('xtra_key',KEY);speak('تسجل المفتاح، دابا سولني أي حاجة');return;}
 if(t.includes('الساعة')||t.includes('الوقت')){const d=new Date();speak('الساعة '+d.getHours()+' و '+d.getMinutes()+' دقيقة');return;}
-if(t.includes('سلام')||t.includes('مرحبا')){speak('مرحبا، أنا XTRAZORD، كنسمعك');return;}
-for(const name in apps){if(t.includes(name)){openApp(name);return;}}
-speak('سمعتك: '+t);
+for(const name in apps){
+if(t.includes(name)&&(t.includes('افتح')||t.includes('فتح')||t.includes('حل'))){
+speak('كنفتح '+name);
+location.href='intent://open#Intent;package='+apps[name][0]+';end';
+if(apps[name][1])setTimeout(()=>{if(!document.hidden)location.href=apps[name][1];},1800);
+return;
+}}
+askAI(t);
 }
+function sendText(){handle(inp.value);inp.value='';}
+document.getElementById('send').onclick=sendText;
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')sendText();});
 function start(){
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){speak('المتصفح ما كيدعمش الصوت');return;}
+if(!SR){speak('المتصفح ما كيدعمش الصوت، اكتب لتحت');return;}
 if(active)return;active=true;document.body.classList.add('listening');
 rec=new SR();rec.lang='ar-MA';rec.continuous=false;
-rec.onresult=e=>handle(e.results[0][0].transcript.trim());
+rec.onresult=e=>handle(e.results[0][0].transcript);
 rec.onerror=e=>{if(e.error==='not-allowed'){active=false;document.body.classList.remove('listening');speak('خاصك تقبل إذن الميكرو');}};
 rec.onend=()=>{if(active)setTimeout(()=>{try{rec.start();}catch(e){}},350);};
-try{rec.start();speak('كنسمعك، قول افتح واتساب');}catch(e){}
+try{rec.start();txt.textContent='كنسمعك...';}catch(e){}
 }
 document.getElementById('orb').onclick=start;
 </script>
