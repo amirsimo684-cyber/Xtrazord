@@ -42,7 +42,7 @@ body{background:#000;height:100dvh;display:flex;flex-direction:column;align-item
 </div>
 <script>
 const txt=document.getElementById('txt'),inp=document.getElementById('inp');
-let KEY=localStorage.getItem('xtra_key')||'';
+let KEY=localStorage.getItem('xtra_key2')||'';
 txt.textContent=KEY?'مرحبا، أنا XTRAZORD، اكتب أو اضغط الدائرة':'لصق مفتاح Gemini هنا لتحت واضغط إرسال مرة وحدة';
 let active=false,rec=null;
 function speak(s){txt.textContent=s;try{const u=new SpeechSynthesisUtterance(s);u.lang='ar-MA';speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
@@ -61,18 +61,20 @@ const apps={
 async function askAI(t){
 txt.textContent='كنفكر...';
 try{
-const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+KEY,{
-method:'POST',headers:{'Content-Type':'application/json'},
+const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',{
+method:'POST',
+headers:{'Content-Type':'application/json','x-goog-api-key':KEY},
 body:JSON.stringify({contents:[{parts:[{text:'نتا XTRAZORD، مساعد ذكي كيجاوب غير بالدارجة المغربية، جواب قصير وواضح. السؤال: '+t}]}]})
 });
 const d=await r.json();
-const a=d.candidates[0].content.parts[0].text;
-speak(a);
-}catch(e){speak('وقع مشكل، تأكد من المفتاح والإنترنت');}
+if(!r.ok){txt.textContent='خطأ: '+(d.error?d.error.message:r.status);return;}
+speak(d.candidates[0].content.parts[0].text);
+}catch(e){txt.textContent='وقع مشكل في الإنترنت';}
 }
 function handle(t){
 t=t.trim();if(!t)return;
-if(!KEY){KEY=t;localStorage.setItem('xtra_key',KEY);speak('تسجل المفتاح، دابا سولني أي حاجة');return;}
+if(t==='مسح المفتاح'){KEY='';localStorage.removeItem('xtra_key2');speak('تمسح المفتاح، لصق واحد جديد');return;}
+if(!KEY){KEY=t;localStorage.setItem('xtra_key2',KEY);speak('تسجل المفتاح، دابا سولني أي حاجة');return;}
 if(t.includes('الساعة')||t.includes('الوقت')){const d=new Date();speak('الساعة '+d.getHours()+' و '+d.getMinutes()+' دقيقة');return;}
 for(const name in apps){
 if(t.includes(name)&&(t.includes('افتح')||t.includes('فتح')||t.includes('حل'))){
