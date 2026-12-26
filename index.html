@@ -2,88 +2,76 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>XTRAZORD AI</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='90' fill='%2302070d'/%3E%3Ccircle cx='256' cy='256' r='190' fill='none' stroke='%2300e5ff' stroke-width='14'/%3E%3Ctext x='256' y='345' font-size='270' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EX%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#000000">
+<title>XTRAZORD</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#02070d">
-<meta name="mobile-web-app-capable" content="yes">
 <style>
-*{box-sizing:border-box;margin:0;font-family:Arial,sans-serif}
-body{min-height:100vh;color:#c9f3ff;background:#02070d url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1400&q=80') center/cover fixed}
-body:before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(0,10,20,.55),rgba(0,5,12,.9));pointer-events:none}
-main{position:relative;padding:14px 12px 110px}
-#clock{text-align:center;font-size:42px;font-weight:bold;color:#fff;text-shadow:0 0 20px #00e5ff}
-#date,#status{text-align:center;color:#7ee7ff;font-size:12px;letter-spacing:2px;margin-top:4px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.radarwrap{grid-column:1/-1}
-.panel{border:1px solid rgba(0,229,255,.55);background:rgba(0,20,35,.65);padding:11px;box-shadow:inset 0 0 22px rgba(0,229,255,.18)}
-.panel h3{font-size:11px;color:#00e5ff;letter-spacing:2px;margin-bottom:9px}
-.small{font-size:11px;line-height:1.8;color:#a9e6f7}
-.bar{height:5px;background:#123140;margin:4px 0 9px}.bar i{display:block;height:100%;background:#00e5ff;box-shadow:0 0 10px #00e5ff;transition:1s}
-.radar{position:relative;width:min(72vw,330px);aspect-ratio:1;margin:auto;border:2px solid rgba(0,229,255,.85);border-radius:50%;box-shadow:0 0 38px rgba(0,229,255,.45),inset 0 0 50px rgba(0,229,255,.25);overflow:hidden;background:rgba(0,25,45,.3)}
-.radar:before,.radar:after{content:"";position:absolute;border:1px solid rgba(0,229,255,.55);border-radius:50%;inset:18%}
-.radar:after{inset:36%}
-.sweep{position:absolute;inset:0;background:conic-gradient(from 0deg,rgba(0,229,255,.55),transparent 75deg);animation:spin 4s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.core{position:absolute;inset:38%;display:grid;place-items:center;border:2px solid #bffbff;border-radius:50%;font-size:44px;font-weight:bold;color:#fff;text-shadow:0 0 18px #00e5ff;background:radial-gradient(circle,rgba(180,250,255,.95),rgba(0,150,190,.5) 60%,transparent 78%);z-index:2}
-.blip{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 14px #00e5ff;z-index:2}
-#chat{margin-top:12px;height:130px;overflow:auto;line-height:1.8;font-size:15px}
-.me{color:#fff}.ai{color:#7ee7ff}
-.dock{position:fixed;left:10px;right:10px;bottom:10px;display:flex;gap:8px;background:rgba(0,15,28,.88);border:1px solid rgba(0,229,255,.55);padding:10px}
-input{flex:1;min-width:0;background:rgba(0,35,55,.85);border:1px solid #00e5ff;color:#fff;padding:13px;border-radius:26px;outline:none}
-button{width:50px;height:50px;flex:0 0 50px;border-radius:50%;border:1px solid #00e5ff;background:rgba(0,80,110,.75);color:#fff;font-size:20px}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#000;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-family:sans-serif}
+#orb{width:min(82vw,420px);height:min(82vw,420px);cursor:pointer;filter:drop-shadow(0 0 35px rgba(0,180,255,.8))}
+.spin{transform-origin:50% 50%;animation:rot 24s linear infinite}
+.spin2{transform-origin:50% 50%;animation:rot 14s linear infinite reverse}
+@keyframes rot{to{transform:rotate(360deg)}}
+.listening #orb{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{filter:drop-shadow(0 0 25px rgba(0,180,255,.7))}50%{filter:drop-shadow(0 0 60px rgba(0,220,255,1))}}
+#txt{color:#7fdcff;margin-top:28px;font-size:18px;text-align:center;padding:0 20px;min-height:26px;text-shadow:0 0 12px #0099ff}
 </style>
 </head>
 <body>
-<main>
-<div id="clock">00:00</div><div id="date"></div><div id="status">XTRAZORD AI ONLINE</div>
-<section class="grid">
-<div class="radarwrap"><div class="radar"><div class="sweep"></div><div class="core">X</div><span class="blip" style="top:24%;right:30%"></span><span class="blip" style="top:66%;right:70%"></span><span class="blip" style="top:58%;right:20%"></span></div></div>
-<div class="panel"><h3>LOCATION</h3><div class="small">TANGIER, MA<br>SYSTEM READY<br>BATTERY: <span id="bat">--</span></div></div>
-<div class="panel"><h3>SYSTEM STATUS</h3><div class="small">CORE</div><div class="bar"><i id="b1"></i></div><div class="small">VOICE</div><div class="bar"><i id="b2"></i></div><div class="small">NETWORK</div><div class="bar"><i id="b3"></i></div></div>
-</section>
-<div id="chat" class="panel"><div class="ai">XTRAZORD: مرحبا، قول: افتح واتساب، افتح يوتيوب، افتح إنستغرام، افتح تيك توك...</div></div>
-</main>
-<div class="dock"><input id="txt" placeholder="اكتب أمرك هنا..."><button onclick="send()">➤</button><button onclick="listen()">🎙️</button></div>
+<svg id="orb" viewBox="0 0 400 400">
+<defs>
+<radialGradient id="g"><stop offset="0%" stop-color="#0a3a5c"/><stop offset="70%" stop-color="#062a47"/><stop offset="100%" stop-color="#02121f"/></radialGradient>
+<pattern id="hex" width="28" height="24" patternUnits="userSpaceOnUse">
+<path d="M14 1 L27 8 L27 17 L14 24 L1 17 L1 8 Z" fill="none" stroke="#19b8ff" stroke-width="1.4" opacity=".65"/>
+</pattern>
+</defs>
+<circle cx="200" cy="200" r="188" fill="url(#g)" stroke="#35c8ff" stroke-width="3"/>
+<g class="spin"><circle cx="200" cy="200" r="158" fill="none" stroke="#2fd2ff" stroke-width="34" stroke-dasharray="20 9" opacity=".95"/></g>
+<circle cx="200" cy="200" r="128" fill="url(#hex)" stroke="#54dcff" stroke-width="4"/>
+<g class="spin2"><circle cx="200" cy="200" r="112" fill="none" stroke="#8cecff" stroke-width="2" stroke-dasharray="4 10"/></g>
+<path d="M118 140 L282 140 L200 282 Z" fill="#02141f" stroke="#aef2ff" stroke-width="9" stroke-linejoin="round"/>
+</svg>
+<div id="txt">اضغط على الدائرة مرة واحدة</div>
 <script>
-const chat=document.getElementById('chat'),txt=document.getElementById('txt');
-const apps=[
-[['واتساب','whatsapp'],'com.whatsapp','https://wa.me'],
-[['يوتيوب','youtube'],'com.google.android.youtube','https://youtube.com'],
-[['انستغرام','إنستغرام','instagram'],'com.instagram.android','https://instagram.com'],
-[['فيسبوك','facebook'],'com.facebook.katana','https://facebook.com'],
-[['تيك توك','tiktok'],'com.zhiliaoapp.musically','https://tiktok.com'],
-[['تيليغرام','telegram'],'org.telegram.messenger','https://telegram.org'],
-[['سناب','snapchat'],'com.snapchat.android','https://snapchat.com'],
-[['خرائط','maps'],'com.google.android.apps.maps','https://maps.google.com'],
-[['غوغل','جوجل','google'],'com.android.chrome','https://google.com'],
-[['جيميل','gmail'],'com.google.android.gm','https://mail.google.com'],
-[['فري فاير','free fire'],'com.dts.freefireth','https://play.google.com/store/apps/details?id=com.dts.freefireth']
-];
-function tick(){let d=new Date();clock.textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});date.textContent=d.toLocaleDateString('ar-MA',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
-setInterval(tick,1000);tick();
-setInterval(()=>{b1.style.width=70+Math.random()*28+'%';b2.style.width=60+Math.random()*38+'%';b3.style.width=80+Math.random()*20+'%'},1800);
-if(navigator.getBattery)navigator.getBattery().then(b=>bat.textContent=Math.round(b.level*100)+'%');
-function add(t,c){let d=document.createElement('div');d.className=c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
-function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang='ar-MA';speechSynthesis.cancel();speechSynthesis.speak(u)}
-function openApp(pkg,url){location.href='intent://#Intent;package='+pkg+';S.browser_fallback_url='+encodeURIComponent(url)+';end'}
-function reply(q0){let q=q0.toLowerCase(),a=null;
-for(let [names,pkg,url] of apps){if(names.some(n=>q.includes(n))){a='كنفتح ليك '+names[0];add('XTRAZORD: '+a,'ai');speak(a);setTimeout(()=>openApp(pkg,url),700);return}}
-if(q.includes('وقت')||q.includes('ساعة'))a='الوقت دابا هو '+new Date().toLocaleTimeString('ar-MA',{hour:'2-digit',minute:'2-digit'});
-else if(q.includes('تاريخ')||q.includes('يوم'))a='اليوم هو '+new Date().toLocaleDateString('ar-MA',{weekday:'long',day:'numeric',month:'long'});
-else if(q.includes('شكون')||q.includes('اسمك'))a='أنا XTRAZORD AI، المساعد ديالك.';
-else if(q.includes('سلام')||q.includes('مرحبا'))a='وعليكم السلام، مرحبا بيك. شنو نفتح ليك؟';
-else if(q.includes('شكرا'))a='على الرحب والسعة.';
-else a='سمعتك. جرب: افتح واتساب، افتح يوتيوب، افتح فري فاير، ولا شنو الوقت؟';
-add('XTRAZORD: '+a,'ai');speak(a)}
-function send(){if(!txt.value.trim())return;add('نتا: '+txt.value,'me');reply(txt.value);txt.value=''}
-txt.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-function listen(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){add('XTRAZORD: الميكرو ما خدامش هنا، جرب Chrome.','ai');return}
-let r=new R();r.lang='ar-MA';status.textContent='LISTENING...';
-r.onresult=e=>{let q=e.results[0][0].transcript;add('نتا: '+q,'me');reply(q)};
-r.onend=()=>status.textContent='XTRAZORD AI ONLINE';r.start()}
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+const txt=document.getElementById('txt');
+let active=false,rec=null;
+function speak(s){txt.textContent=s;try{const u=new SpeechSynthesisUtterance(s);u.lang='ar-MA';speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const apps={
+'واتساب':['com.whatsapp','https://wa.me/'],
+'يوتيوب':['com.google.android.youtube','https://youtube.com'],
+'فيسبوك':['com.facebook.katana','https://facebook.com'],
+'انستغرام':['com.instagram.android','https://instagram.com'],
+'تيك توك':['com.zhiliaoapp.musically','https://tiktok.com'],
+'كاميرا':['com.android.camera',''],
+'الكاميرا':['com.android.camera',''],
+'خرائط':['com.google.android.apps.maps','https://maps.google.com'],
+'جيميل':['com.google.android.gm','https://mail.google.com'],
+'كروم':['com.android.chrome','https://google.com']
+};
+function openApp(name){
+const a=apps[name];speak('كنفتح '+name);
+location.href='intent://open#Intent;package='+a[0]+';end';
+if(a[1])setTimeout(()=>{if(!document.hidden)location.href=a[1];},1800);
+}
+function handle(t){
+txt.textContent=t;
+if(t.includes('الساعة')||t.includes('الوقت')){const d=new Date();speak('الساعة '+d.getHours()+' و '+d.getMinutes()+' دقيقة');return;}
+if(t.includes('سلام')||t.includes('مرحبا')){speak('مرحبا، أنا XTRAZORD، كنسمعك');return;}
+for(const name in apps){if(t.includes(name)){openApp(name);return;}}
+speak('سمعتك: '+t);
+}
+function start(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){speak('المتصفح ما كيدعمش الصوت');return;}
+if(active)return;active=true;document.body.classList.add('listening');
+rec=new SR();rec.lang='ar-MA';rec.continuous=false;
+rec.onresult=e=>handle(e.results[0][0].transcript.trim());
+rec.onerror=e=>{if(e.error==='not-allowed'){active=false;document.body.classList.remove('listening');speak('خاصك تقبل إذن الميكرو');}};
+rec.onend=()=>{if(active)setTimeout(()=>{try{rec.start();}catch(e){}},350);};
+try{rec.start();speak('كنسمعك، قول افتح واتساب');}catch(e){}
+}
+document.getElementById('orb').onclick=start;
 </script>
 </body>
 </html>
